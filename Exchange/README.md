@@ -48,6 +48,7 @@ A centralized, enterprise-grade PowerShell automation repository engineered for 
 | [**Manage-MailboxUserAccess**](Manage-MailboxUserAccess/) | Mailbox Security & Delegation | Audits, grants, and revokes FullAccess, SendAs, and SendOnBehalf delegation permissions across Exchange Online mailboxes. |
 | [**Manage-MailflowRules**](Manage-MailflowRules/) | Transport Rules & Routing | Inspects, searches, creates, toggles, and exports Exchange Online transport/mailflow rules with safety prompts. |
 | [**Manage-M365Groups**](Manage-M365Groups/) | Collaboration & Distribution | Audits and manages Unified (M365) Groups, Distribution Lists, Mail-Enabled Security Groups, memberships, and owners. |
+| [**Manage-ExchangeDistributionLists**](Manage-ExchangeDistributionLists/) | Distribution & Group Management | Audits Distribution Lists, Mail-Enabled Security Groups, Teams/M365 Groups, and Dynamic Lists in tabular & detailed member views; manages Members and Outlook Owners (`ManagedBy`). |
 | [**Get-MailboxSizeAndArchiveDetails**](Get-MailboxSizeAndArchiveDetails/) | Storage & Capacity Planning | Generates forensic reports on mailbox sizes, item counts, quota consumption, and online archive storage statistics. |
 | [**Enable-OnlineArchive**](Enable-OnlineArchive/) | Mailbox Archiving | Provisions and enables Exchange Online Archive mailboxes with status verification and Managed Folder Assistant triggers. |
 | [**set-Mailbox1YearArchivePolicy**](set-Mailbox1YearArchivePolicy/) | Retention & Compliance | Creates and enforces a 1-year archive retention policy (`MoveToArchive`) and schedules migration of older messages. |
@@ -95,6 +96,8 @@ A centralized, enterprise-grade PowerShell automation repository engineered for 
 ### 5. Group Collaboration
 - **[Manage-M365Groups](Manage-M365Groups/Manage-M365Groups.ps1)**:
   Provides a single pane of glass for all group types: Microsoft 365 Groups (Unified), Distribution Lists, Security Groups, and Mail-Enabled Security Groups. Audits owners, membership counts, and delivery settings.
+- **[Manage-ExchangeDistributionLists](Manage-ExchangeDistributionLists/Manage-ExchangeDistributionLists.ps1)**:
+  Audits and manages Exchange Online Distribution Lists, Mail-Enabled Security Groups, Microsoft 365 / Teams Groups, and Dynamic Distribution Lists with tabular summaries, detailed member/owner listings, batch add/remove operations, Outlook edit delegation (`ManagedBy`), CSV export, `-WhatIf`, and `C:\Logs\` execution logging.
 
 ---
 
