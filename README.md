@@ -1,164 +1,139 @@
-# Microsoft 365 PowerShell Automation Toolkit
+# Microsoft-365 Automation & Management
 
-[![PowerShell](https://img.shields.io/badge/PowerShell-5.1%20%7C%207%2B-blue.svg)](https://microsoft.com/powershell)
-[![Microsoft Graph](https://img.shields.io/badge/Microsoft%20Graph-v1.0%20%2F%20v2.0-008272.svg)](https://learn.microsoft.com/graph/)
-[![Exchange Online](https://img.shields.io/badge/Exchange%20Online-v3.0%2B-0078D4.svg)](https://learn.microsoft.com/powershell/exchange/)
-[![OneDrive for Business](https://img.shields.io/badge/OneDrive%20for%20Business-Cloud%20Storage-0078D4.svg)](https://onedrive.live.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
-
-A centralized, enterprise-grade PowerShell automation suite engineered for **Microsoft 365**, **Entra ID**, **Exchange Online**, and **OneDrive for Business** administration. Designed, developed, and maintained by **Roman Pindela**, this repository provides battle-tested, production-ready solutions for identity management, security auditing, mailflow hygiene, mailbox provisioning, large file uploads, and cloud synchronization.
+A collection of professional PowerShell scripts designed to automate routine administrative tasks, audit tenant security posture, manage identities and licensing, streamline mailflow and collaboration governance, and handle large-scale cloud file transfers across **Microsoft Entra ID**, **Exchange Online**, **SharePoint Online**, **OneDrive for Business**, and **Microsoft Teams**.
 
 ---
 
-## 🏛️ Repository Architecture
+## 📋 Table of Contents (All Scripts)
 
-This toolkit is organized into modular functional domains:
+Sorted alphabetically by standardized script name (`Verb-Noun`).
 
-`	ext
-Microsoft 365/
-├── EntraID/                         # Identity, user accounts, licensing, and security groups
-│   ├── Audit-EntraIDSecuritySummary/ # Security posture audit against CIS Benchmark with HTML dashboard
-│   ├── Get-M365LicenseReport/       # Comprehensive tenant license inventory, quota auditing & user drilldown
-│   ├── Get-M365UserAccessAudit/     # Deep user access matrix across Entra ID, Roles, Teams, SPO & EXO
-│   ├── Get-M365Users/               # Comprehensive user auditing and executive license summary
-│   ├── Manage-M365Groups/           # Lifecycle management of M365 Groups, DLs, and Security Groups
-│   ├── Manage-M365UserAccount/      # User password reset, account lock/unlock, and alias control
-│   └── New-M365User/                # Automated user provisioning, license assignment, and Teams onboarding
-├── Exchange/                        # Exchange Online administration, mailflow, and archiving
-│   ├── Audit-ExchangeSecuritySummary/ # Security posture audit, risk rationales, and standalone HTML dashboard
-│   ├── Enable-OnlineArchive/        # Provisioning online archive mailboxes
-│   ├── Get-MailboxSizeAndArchive... # Deep mailbox storage forensics and quota monitoring
-│   ├── Get-M365MessageTrace/        # Message delivery tracking and quarantine diagnostics
-│   ├── Manage-AutomaticReplies...   # Out-Of-Office (OOF) autoreply scheduling
-│   ├── Manage-MailboxUserAccess/    # FullAccess, SendAs, and SendOnBehalf delegation audits
-│   ├── Manage-MailflowRules/        # Transport rules lifecycle and backup
-│   ├── Manage-M365TenantFilterList/ # Anti-Spam whitelists/blacklists and TABL synchronization
-│   └── set-Mailbox1YearArchive...   # Retention policy configuration
-├── Teams/                           # Microsoft Teams lifecycle, governance, and identity remediation
-│   ├── Get-TeamsAndUsers/           # Comprehensive Teams & SharePoint permissions and role mapping
-│   └── Reset-TeamsIdentityCache/    # Reset Teams caches, WAM token broker, and identity credentials
-├── OneDrive/                        # Cloud storage administration, synchronization, and uploads
-│   ├── Sync-OneDriveFolderAndNotify # Cloud-to-local and local-to-cloud sync with progress and notifications
-│   └── Upload-LargeFilesSession     # Chunked Graph upload session for files up to 250 GB
-├── Send-M365Mail/                   # Microsoft Graph automated email dispatcher with certificate & interactive auth
-└── SharePoint/                      # SharePoint Online governance, auditing, and synchronization
-    ├── Audit-SharePoint-Site        # Deep permission auditing, broken inheritance detection, and export
-    ├── Audit-SharePointSecuritySummary # Tenant-wide SPO security posture audit with HTML dashboard
-    ├── Get-SharePointSitesAndUsers  # Audit SPO site collections & aggregate users into 4 permission tiers
-    ├── Manage-SharePoint-Site       # Full site administration, role modification, and user management
-    ├── New-SharePoint-Site          # Modern preview and empty site provisioning
-    └── Sync-SharePointLibrary       # Automatic mapping of SharePoint libraries via OneDrive sync client
-```
+| Script Name | Description | Problem Solved | Category Tag | Permissions |
+| :--- | :--- | :--- | :--- | :--- |
+| [Audit-EntraIDSecuritySummary](EntraID/Audit-EntraIDSecuritySummary/README.md) | Performs a read-only Entra ID security posture audit aligned with CIS Microsoft 365 Foundations Benchmark with an interactive HTML executive dashboard. | Surfaces risky app consent, guest access, legacy auth, Conditional Access, and break-glass Global Admin gaps. | Security & Audit | Global Reader / Entra ID Admin |
+| [Audit-ExchangeSecuritySummary](Exchange/Audit-ExchangeSecuritySummary/README.md) | Runs a non-intrusive Exchange Online security posture audit covering modern auth, mail routing exfiltration, auditing, delegations, and RBAC with HTML reporting. | Exposes silent external forwarding, weak auth baselines, and excessive mailbox/RBAC delegation sprawl. | Security & Audit | Exchange Admin / Global Reader |
+| [Audit-SharePoint-Site](SharePoint/Audit-SharePoint-Site/README.md) | Audits SharePoint Online site, library, folder, and item-level permissions with broken inheritance detection, nested group expansion, and CSV/JSON export. | Uncovers overshared libraries, unique item-level permissions, and nested group access across sites. | Security & Audit | SharePoint Admin / Site Admin |
+| [Audit-SharePointSecuritySummary](SharePoint/Audit-SharePointSecuritySummary/README.md) | Evaluates tenant-wide SharePoint Online security posture (external sharing, anonymous links, legacy auth, access governance) with an HTML dashboard. | Identifies permissive guest/anonymous sharing policies and governance blind spots across the tenant. | Security & Audit | SharePoint Admin / Global Reader |
+| [Enable-OnlineArchive](Exchange/Enable-OnlineArchive/README.md) | Provisions Exchange Online In-Place Archive mailboxes, inspects archive status, and triggers Managed Folder Assistant processing. | Eliminates manual archive enablement and accelerates mailbox offloading for users near quota limits. | Exchange Online | Exchange Admin |
+| [Get-M365LicenseReport](EntraID/Get-M365LicenseReport/README.md) | Audits tenant-wide Microsoft 365 SKUs, quota utilization, commercial product names, and `Direct` vs `Inherited` group licensing with CSV/JSON/HTML exports. | Prevents license waste and over-allocation by mapping raw technical SKUs to real user consumption. | Entra ID | Global Reader / License Admin |
+| [Get-M365MessageTrace](Exchange/Get-M365MessageTrace/README.md) | Queries Exchange Online Message Trace delivery logs, spam verdicts, and quarantine entries with interactive diagnostics. | Rapidly isolates undelivered, delayed, or quarantined emails without navigating multiple admin portals. | Exchange Online | Exchange Admin |
+| [Get-M365UserAccessAudit](EntraID/Get-M365UserAccessAudit/README.md) | Builds a cross-workload user access matrix spanning Entra ID groups, directory roles, PIM, Teams, SharePoint sites, and Exchange mailbox delegations. | Eliminates manual cross-portal correlation during offboarding, role changes, and compliance reviews. | Security & Audit | Global Reader / Exchange Admin |
+| [Get-M365Users](EntraID/Get-M365Users/README.md) | Lists and audits licensed Microsoft 365 users via Microsoft Graph and Exchange Online in a grouped, executive-friendly tabular format. | Provides a quick, unified snapshot of active licensed accounts, assigned SKUs, and mailbox status. | Entra ID | Global Reader / User Admin |
+| [Get-MailboxSizeAndArchiveDetails](Exchange/Get-MailboxSizeAndArchiveDetails/README.md) | Audits primary and In-Place Archive mailbox sizes, item counts, quotas, and Auto-Expanding Archive telemetry grouped by User vs Shared Mailbox. | Spots mailboxes approaching storage limits before mail delivery failures occur. | Exchange Online | Exchange Admin |
+| [Get-SharePointSitesAndUsers](SharePoint/Get-SharePointSitesAndUsers/README.md) | Audits SharePoint Online site collections and aggregates user access into 4 standardized tiers (Site Admins, Owners, Members, Visitors). | Standardizes tenant-wide SharePoint access inventories with pipeline-friendly output. | SharePoint Online | SharePoint Admin |
+| [Get-TeamsAndUsers](Teams/Get-TeamsAndUsers/README.md) | Inventories Microsoft Teams, underlying M365 Unified Groups, privacy settings, linked SharePoint URLs, and Owner/Member/Guest hierarchies. | Surfaces Teams sprawl, orphaned teams without active owners, and unmonitored external guests. | Microsoft Teams | Teams Admin / Global Reader |
+| [Manage-AutomaticRepliesMailbox](Exchange/Manage-AutomaticRepliesMailbox/README.md) | Audits, schedules, updates, and disables internal/external Out-Of-Office (OOF) automatic replies on Exchange Online mailboxes. | Automates OOF setup for unplanned absences or offboarded employees without signing into their mailbox. | Exchange Online | Exchange Admin |
+| [Manage-EntraUserLicenses](EntraID/Manage-EntraUserLicenses/README.md) | Inspects, assigns, and removes Microsoft Entra ID user licenses, displays service plans, and generates SKU utilization reports via Microsoft Graph. | Streamlines day-to-day license lifecycle changes and SKU capacity checks from the command line. | Entra ID | License Admin / User Admin |
+| [Manage-ExchangeDistributionLists](Exchange/Manage-ExchangeDistributionLists/README.md) | Audits, inspects, and manages Distribution Lists, Mail-Enabled Security Groups, M365/Teams Groups, and Dynamic Lists including Members and Outlook Owners (`ManagedBy`). | Centralizes group membership and owner delegation workflows across all Exchange group types. | Exchange Online | Exchange Admin |
+| [Manage-M365Groups](EntraID/Manage-M365Groups/README.md) | Lists M365 Unified Groups, Distribution Lists, and Security Groups (with Teams status) and adds or removes members and owners. | Reduces repetitive portal clicks when maintaining group memberships across Entra ID and Exchange. | Entra ID | Groups Admin / Exchange Admin |
+| [Manage-M365TenantFilterList](Exchange/Manage-M365TenantFilterList/README.md) | Audits, searches, adds, and removes allowed/blocked senders and domains across Anti-Spam inbound policies and Tenant Allow/Block Lists (TABL). | Speeds up phishing domain blocking and false-positive allowlisting across Defender/EXO policies. | Exchange Online | Exchange Admin / Security Admin |
+| [Manage-M365UserAccount](EntraID/Manage-M365UserAccount/README.md) | Performs password resets, sign-in blocking/unblocking, active session revocation, email alias management, and user account auditing via Graph. | Consolidates urgent account containment and helpdesk user lifecycle actions into one script. | Entra ID | User Admin / Helpdesk Admin |
+| [Manage-MailboxUserAccess](Exchange/Manage-MailboxUserAccess/README.md) | Grants, revokes, and audits `FullAccess` and `SendAs` mailbox delegations with `AutoMapping` and `-Force` controls. | Eliminates manual PowerShell syntax errors and unwanted Outlook AutoMapping when delegating mailboxes. | Exchange Online | Exchange Admin |
+| [Manage-MailflowRules](Exchange/Manage-MailflowRules/README.md) | Audits, toggles, and creates Exchange Online Transport (Mail Flow) rules including BCC (`UDW`) redirection rules. | Simplifies mail routing audits and standardized transport rule deployment with clean logging. | Exchange Online | Exchange Admin |
+| [Manage-SharePoint-Site](SharePoint/Manage-SharePoint-Site/README.md) | Lists SharePoint sites, audits categorized permissions (Owners, Editors, Viewers), updates user roles, adds users, and safely removes access. | Automates routine SharePoint permission administration without navigating legacy classic settings pages. | SharePoint Online | SharePoint Admin / Site Admin |
+| [New-GraphCertificate](EntraID/New-GraphCertificate/New-GraphCertificate.ps1) | Generates self-signed X.509 certificates (`.cer` / `.pfx`) for headless Entra ID App-Only Microsoft Graph authentication. | Eliminates manual `New-SelfSignedCertificate` and export boilerplate when setting up daemon scripts. | Entra ID | User / Local Admin |
+| [New-M365User](EntraID/New-M365User/README.md) | Automates Entra ID user provisioning, secure password generation, friendly license assignment, and Microsoft Teams group onboarding. | Standardizes new-hire M365 onboarding into a single repeatable, error-checked workflow. | Entra ID | User Admin / License Admin |
+| [New-SharePoint-Site](SharePoint/New-SharePoint-Site/README.md) | Provisions modern Company-Wide preview sites or isolated Empty Sites with designated owners, members, and visitors. | Enforces consistent site templates and initial permission hygiene during SharePoint site creation. | SharePoint Online | SharePoint Admin |
+| [Reset-TeamsIdentityCache](Teams/Reset-TeamsIdentityCache/README.md) | Purges New Teams (MSIX) and Classic Teams caches, OneAuth tokens, WAM broker state, and Credential Manager entries with `-WhatIf` support. | Resolves persistent Teams sign-in loops (`AADSTS`, WAM `0x80070002`), stale tenants, and cache corruption. | Microsoft Teams | User / Local Admin |
+| [Send-M365Mail](Exchange/Send-M365Mail/README.md) | Sends HTML/text emails with Base64 MIME attachments via Microsoft Graph API using X.509 App-Only certificate or interactive MFA auth. | Replaces deprecated Basic Auth SMTP relay for automated alerts, reports, and scheduled tasks. | Exchange Online | Graph `Mail.Send` / App-Only |
+| [set-Mailbox1YearArchivePolicy](Exchange/set-Mailbox1YearArchivePolicy/README.md) | Enables Online Archive (if disabled) and assigns a 1-year archive retention policy to a target Exchange Online mailbox. | Automates retention policy enforcement to keep primary mailboxes below storage thresholds. | Exchange Online | Exchange Admin |
+| [Sync-OneDriveFolderAndNotify](OneDrive/Sync-OneDriveFolderAndNotify/README.md) | Synchronizes local folders and OneDrive for Business (`TwoWay`, `Upload`, `Download`) with chunked uploads, progress bars, logging, and notifications. | Enables headless or scheduled OneDrive folder synchronization without relying on the GUI sync client. | OneDrive | Graph `Files.ReadWrite` / App-Only |
+| [Sync-SharePointLibrary](SharePoint/Sync-SharePointLibrary/README.md) | Maps and synchronizes SharePoint Online document libraries to Windows File Explorer via `odopen://sync?` with tenant auto-discovery and OAuth2 Device Code. | Automates SharePoint library mapping for endpoints without requiring heavy PnP/Graph modules. | SharePoint Online | User / Local Admin |
+| [Upload-LargeFilesSession](OneDrive/Upload-LargeFilesSession/README.md) | Uploads large files (up to 250 GB), directory trees, and wildcard sets to OneDrive via Microsoft Graph `createUploadSession` chunking with ETA and App-Only auth. | Overcomes standard 4 MB Graph upload limits for resilient, unattended large backup and archive transfers. | OneDrive | Graph `Files.ReadWrite` / App-Only |
 
 ---
 
-## ☁️ Module Catalogs & Featured Tools
+## 🚀 Key Features
 
-### 1. OneDrive for Business (/OneDrive)
-* [**Sync-OneDriveFolderAndNotify**](OneDrive/Sync-OneDriveFolderAndNotify/README.md) — Synchronizes files between an Office 365 user's OneDrive for Business folder and a local filesystem directory. Features multi-directional sync (TwoWay, Upload, Download), automatic creation of missing cloud/local folders, granular Write-Progress status bars, multi-chunk upload sessions (>4 MB), persistent logging, native Windows balloon notifications, and headless Entra ID daemon authentication.
-* [**Upload-LargeFilesSession**](OneDrive/Upload-LargeFilesSession/README.md) — Uploads large files (up to 250 GB), entire directory trees, and wildcard file sets (*.pdf, p?indela.pdf, p*.docx, folder names) to user OneDrive libraries using Microsoft Graph createUploadSession chunking. Features automatic remote folder creation, dual progress bars (MB/s, ETA), UTF-8 file logging, and Entra ID App-Only non-interactive authentication. Accompanied by three in-depth PDF guides: Graph SDK Compendium, Security Hardening Guide, and X.509 Certificate Walkthrough.
+* **Cross-Workload Automation:** Modular PowerShell tools spanning **Entra ID**, **Exchange Online**, **SharePoint Online**, **OneDrive for Business**, and **Microsoft Teams**.
+* **Security & Compliance Auditing:** Read-only enterprise auditing scripts aligned with CIS Benchmark and Microsoft Best Practices, producing standalone interactive HTML executive dashboards.
+* **Headless & Interactive Auth:** Supports interactive MFA / OAuth2 Device Code flows as well as unattended Entra ID App-Only (X.509 certificate / client secret) automation for scheduled tasks.
+* **Admin-Friendly Standards:** Consistent `Verb-Noun` naming, Comment-Based Help (`Get-Help`), `-WhatIf` dry-run support where applicable, structured logging to `C:\Logs`, and EN/PL operational compatibility.
 
-### 2. Exchange Online (/Exchange)
-* [**Audit-ExchangeSecuritySummary**](Exchange/Audit-ExchangeSecuritySummary/README.md) — Non-intrusive Exchange Online security posture audit evaluating modern authentication, mail routing exfiltration, unified auditing, mailbox delegation sprawl, and RBAC roles with standalone executive HTML reporting.
-* [**Manage-M365TenantFilterList**](Exchange/Manage-M365TenantFilterList/README.md) — Audits, searches, adds, and removes sender domains and emails across Anti-Spam inbound policies and Tenant Allow/Block Lists (TABL).
-* [**Get-MailboxSizeAndArchiveDetails**](Exchange/Get-MailboxSizeAndArchiveDetails/README.md) — Capacity auditing of primary mailboxes, archive quotas, item counts, and storage usage.
-* [**Manage-AutomaticRepliesMailbox**](Exchange/Manage-AutomaticRepliesMailbox/README.md) — Auditing and scheduling internal/external Out-Of-Office (OOF) auto-replies.
-* [**Manage-MailflowRules**](Exchange/Manage-MailflowRules/README.md) — Management, testing, toggling, and auditing of Exchange transport and routing rules.
-* [**Manage-MailboxUserAccess**](Exchange/Manage-MailboxUserAccess/README.md) — Grants, revokes, and audits FullAccess, SendAs, and SendOnBehalf mailbox permissions.
-* [**Enable-OnlineArchive**](Exchange/Enable-OnlineArchive/README.md) — Provisions Exchange Online Archive mailboxes and triggers Managed Folder Assistant.
-* [**set-Mailbox1YearArchivePolicy**](Exchange/set-Mailbox1YearArchivePolicy/README.md) — Enforces retention policies for 1-year archive migration.
-* [**Get-M365MessageTrace**](Exchange/Get-M365MessageTrace/README.md) — Queries message delivery traces, spam verdicts, and quarantine statuses.
-* [**Send-M365Mail**](Exchange/Send-M365Mail/README.md) — Enterprise email dispatcher for Microsoft 365 / Exchange Online via Microsoft Graph API. Supports automated X.509 certificate authentication (App-Only daemon) or interactive sign-in with MFA, client configuration deployment, Base64 MIME attachment encoding, rich HTML bodies, and mandatory execution logging to `C:\Logs`.
+## 🛠️ Prerequisites
 
-### 3. Microsoft Entra ID & Licensing (/EntraID, /Get-M365LicenseReport)
-* [**Get-M365LicenseReport**](EntraID/Get-M365LicenseReport/README.md) - Comprehensive tenant-wide license audit, quota consumption tracking, SKU commercial name translation, group-based license inheritance forensics (`Direct` vs `Inherited`), and multi-format exports (CSV UTF-8 BOM, JSON, standalone interactive HTML dashboard).
-* [**Audit-EntraIDSecuritySummary**](EntraID/Audit-EntraIDSecuritySummary/README.md) — Read-only security posture audit aligned with CIS Microsoft 365 Foundations Benchmark standards, evaluating user & app settings, guest access, authentication methods/SSPR, Conditional Access, and Global Administrator break-glass hygiene with an interactive HTML executive dashboard.
-* [**Get-M365UserAccessAudit**](EntraID/Get-M365UserAccessAudit/README.md) — Comprehensive user access matrix mapping direct and transitive group memberships, directory roles, PIM schedules, Teams, SharePoint sites, and Exchange mailbox delegations with interactive HTML dashboard.
-* [**Manage-M365UserAccount**](EntraID/Manage-M365UserAccount/README.md) — Password resets, sign-in blocking/unblocking, active session revocation, alias management, and user auditing via Microsoft Graph.
-* [**Get-M365Users**](EntraID/Get-M365Users/README.md) — Comprehensive tenant-wide user auditing, licensing SKU breakdowns, and mailbox status reporting.
-* [**Manage-M365Groups**](EntraID/Manage-M365Groups/README.md) — Management and membership auditing for M365 Unified Groups, Distribution Lists, and Security Groups.
-* [**New-M365User**](EntraID/New-M365User/README.md) — Automated Entra ID user provisioning, secure password configuration, friendly license assignment, and Microsoft Teams group onboarding.
+* **PowerShell:** Windows PowerShell 5.1+ or PowerShell 7+ (Core)
+* **Core Modules:** Install the required Microsoft 365 modules for the domains you manage:
+  ```powershell
+  # Microsoft Graph SDK (Entra ID, Licensing, Mail, OneDrive, Teams)
+  Install-Module -Name Microsoft.Graph -Scope CurrentUser -Repository PSGallery -Force
 
-### 4. Helpdesk & Endpoint Remediation (/Helpdesk)
-* [**Reset-TeamsIdentityCache**](Helpdesk/Reset-TeamsIdentityCache/README.md) — Comprehensive remediation tool for Microsoft Teams authentication loops, token expiration, stale tenant profiles, and WAM/IdentityCache corruption. Purges New Teams (MSIX) and Classic Teams caches, OneAuth tokens, Web Account Manager broker state, and Windows Credential Manager entries with detailed feature cataloging (-ListFeatures), simulation mode (-WhatIf), and structured logging.
-
-### 5. SharePoint Online (`/SharePoint`)
-* [**Audit-SharePoint-Site**](SharePoint/Audit-SharePoint-Site/README.md) — Audits site, library, folder, and item-level permissions with broken inheritance detection, nested group expansion, and automated CSV/JSON exports.
-* [**Audit-SharePointSecuritySummary**](SharePoint/Audit-SharePointSecuritySummary/README.md) — Non-intrusive SharePoint Online security posture assessment evaluating external sharing controls, anonymous guest links, legacy auth, and access governance with interactive HTML dashboard.
-* [**Get-SharePointSitesAndUsers**](SharePoint/Get-SharePointSitesAndUsers/README.md) — Audits SharePoint Online site collections and aggregates user roles into 4 standardized permission tiers (Site Admins, Owners, Members, Visitors) with pipeline streaming.
-* [**Manage-SharePoint-Site**](SharePoint/Manage-SharePoint-Site/README.md) — Automates SharePoint Online site administration: site inventory listing, categorized permissions auditing, defining site modifiers, changing user roles, and safe user removal.
-* [**New-SharePoint-Site**](SharePoint/New-SharePoint-Site/README.md) — Provisions modern Company-Wide preview sites or isolated empty sites with designated owners, members, and visitors.
-* [**Sync-SharePointLibrary**](SharePoint/Sync-SharePointLibrary/README.md) — Automates SharePoint Online document library mapping and synchronization to Windows 10/11 File Explorer using native OneDrive sync client (`odopen://sync?`), supporting tenant auto-discovery, interactive device code login, and non-interactive Entra ID app credentials.
-
-### 6. Email & Dispatching (/Send-M365Mail)
-* [**Send-M365Mail**](Exchange/Send-M365Mail/README.md) — Enterprise email dispatcher for Microsoft 365 / Exchange Online via Microsoft Graph API. Supports automated X.509 certificate authentication (App-Only daemon) or interactive sign-in with MFA, client configuration deployment, Base64 MIME attachment encoding, rich HTML bodies, and mandatory execution logging to C:\Logs.
-
-### 7. Microsoft Teams (/Teams)
-* [**Get-TeamsAndUsers**](Teams/Get-TeamsAndUsers/README.md) — Audits Microsoft Teams and underlying SharePoint sites, mapping users, owners, members, and guest permissions in clean tabular view.
-* [**Reset-TeamsIdentityCache**](Teams/Reset-TeamsIdentityCache/README.md) — Comprehensive remediation tool for Microsoft Teams authentication loops, token expiration, stale tenant profiles, and WAM/IdentityCache corruption. Purges New Teams (MSIX) and Classic Teams caches, OneAuth tokens, Web Account Manager broker state, and Windows Credential Manager entries with detailed feature cataloging (-ListFeatures), simulation mode (-WhatIf), and structured logging.
-
----
-
-## 🚀 Quick Start: Sync-OneDriveFolderAndNotify
-
-`powershell
-# 1. Unblock downloaded script
-Unblock-File -Path .\OneDrive\Sync-OneDriveFolderAndNotify\Sync-OneDriveFolderAndNotify.ps1
-
-# 2. View built-in help and Entra ID daemon configuration guide
-.\OneDrive\Sync-OneDriveFolderAndNotify\Sync-OneDriveFolderAndNotify.ps1 -Help
-
-# 3. Execute two-way synchronization with auto-folder creation
-.\OneDrive\Sync-OneDriveFolderAndNotify\Sync-OneDriveFolderAndNotify.ps1 -UserPrincipalName "john.doe@company.com" 
-    -OneDriveFolderPath "ProjectFiles" 
-    -LocalFolderPath "C:\Data\ProjectFiles" 
-    -Direction TwoWay 
-    -AutoCreate
-
-# 4. Execute unattended background backup via Entra ID Client Secret
-.\OneDrive\Sync-OneDriveFolderAndNotify\Sync-OneDriveFolderAndNotify.ps1 -UserPrincipalName "backup@company.com" 
-    -OneDriveFolderPath "DailyBackups/SQL" 
-    -LocalFolderPath "D:\SQLBackups" 
-    -Direction Upload 
-    -AutoCreate 
-    -TenantId "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee" 
-    -ClientId "11111111-2222-3333-4444-555555555555" 
-    -ClientSecret "SecretValueHere"
-`
-
----
-
-## 🛠️ Prerequisites & Installation
-
-- **PowerShell**: Version 5.1+ (Windows PowerShell) or PowerShell 7.x (Core).
-- **Core Modules**:
-  `powershell
-  # Exchange Online Management
+  # Exchange Online Management v3+
   Install-Module -Name ExchangeOnlineManagement -Scope CurrentUser -Repository PSGallery -Force
 
-  # Microsoft Graph Authentication & Users
-  Install-Module -Name Microsoft.Graph.Authentication, Microsoft.Graph.Users -Scope CurrentUser -Repository PSGallery -Force
-  `
+  # SharePoint Online (PnP.PowerShell / SPO Management Shell, as required by specific scripts)
+  Install-Module -Name PnP.PowerShell -Scope CurrentUser -Repository PSGallery -Force
+  ```
+* **Execution Policy:** Must allow local script execution (e.g., `RemoteSigned` for `CurrentUser`):
+  ```powershell
+  Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
+  ```
 
----
+## 📦 Getting Started
 
-## 🛡️ Security Best Practices
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/romanpindela/Microsoft-365.git
+   cd Microsoft-365
+   ```
 
-1. **Unblock Downloaded Scripts**:
-   `powershell
+2. **Unblock downloaded scripts if needed:**
+   ```powershell
    Get-ChildItem -Path . -Filter *.ps1 -Recurse | Unblock-File
-   `
-2. **Defensive Input Validation**:
-   All scripts in this repository implement strict input sanitization, directory traversal protection (..), and RFC email format validation.
-3. **Language-Independent Execution**:
-   Scripts and confirmation prompts support both English (Y/N) and Polish (T/N) operational environments.
+   ```
 
 ---
 
-## 👨‍💻 Author & Contact
+## ☁️ Featured Scripts & Tools
 
-- **Author**: Roman Pindela
-- **Email**: [roman.pindela@gmail.com](mailto:roman.pindela@gmail.com)
-- **GitHub**: [https://github.com/romanpindela](https://github.com/romanpindela)
-- **License**: MIT
+### [Manage-EntraUserLicenses](EntraID/Manage-EntraUserLicenses/README.md)
+* **Script:** [`Manage-EntraUserLicenses.ps1`](EntraID/Manage-EntraUserLicenses/Manage-EntraUserLicenses.ps1)
+* **Author:** Roman Pindela (`roman.pindela@gmail.com`)
+* **Description:** Microsoft Graph utility for inspecting user licenses (`Direct` vs `Group` inherited), viewing component service plans, assigning/removing SKUs, and generating tenant license utilization reports.
+* **Quick Example:**
+  ```powershell
+  .\EntraID\Manage-EntraUserLicenses\Manage-EntraUserLicenses.ps1 -UserPrincipalName "john.doe@domain.com" -ShowServicePlans
+  ```
 
+### [Manage-ExchangeDistributionLists](Exchange/Manage-ExchangeDistributionLists/README.md)
+* **Script:** [`Manage-ExchangeDistributionLists.ps1`](Exchange/Manage-ExchangeDistributionLists/Manage-ExchangeDistributionLists.ps1)
+* **Author:** Roman Pindela (`roman.pindela@gmail.com`)
+* **Description:** Comprehensive Exchange Online tool to audit, inspect, and manage Distribution Lists, Mail-Enabled Security Groups, Microsoft 365 / Teams Groups, and Dynamic Distribution Lists, including Members and Outlook Owners (`ManagedBy`).
+* **Quick Example:**
+  ```powershell
+  .\Exchange\Manage-ExchangeDistributionLists\Manage-ExchangeDistributionLists.ps1 -ListAll
+  .\Exchange\Manage-ExchangeDistributionLists\Manage-ExchangeDistributionLists.ps1 -ListAll -GroupType Teams -Detailed
+  ```
+
+### [Get-M365UserAccessAudit](EntraID/Get-M365UserAccessAudit/README.md)
+* **Script:** [`Get-M365UserAccessAudit.ps1`](EntraID/Get-M365UserAccessAudit/Get-M365UserAccessAudit.ps1)
+* **Author:** Roman Pindela (`roman.pindela@gmail.com`)
+* **Description:** Enterprise-grade cross-workload user access audit mapping direct/transitive Entra ID groups, directory roles, PIM eligible roles, Teams, SharePoint sites, and Exchange mailbox delegations into CSV and interactive HTML reports.
+* **Quick Example:**
+  ```powershell
+  .\EntraID\Get-M365UserAccessAudit\Get-M365UserAccessAudit.ps1 -UserPrincipalName "anna.nowak@contoso.com" -IncludeExchangePermissions -IncludePIM
+  ```
+
+### [Upload-LargeFilesSession](OneDrive/Upload-LargeFilesSession/README.md)
+* **Script:** [`Upload-LargeFilesSession.ps1`](OneDrive/Upload-LargeFilesSession/Upload-LargeFilesSession.ps1)
+* **Author:** Roman Pindela (`roman.pindela@gmail.com`)
+* **Description:** High-performance resilient uploader for files up to 250 GB, directory trees, and wildcard sets to OneDrive for Business via Microsoft Graph `createUploadSession` chunking with real-time MB/s/ETA progress and App-Only certificate auth.
+* **Quick Example:**
+  ```powershell
+  .\OneDrive\Upload-LargeFilesSession\Upload-LargeFilesSession.ps1 -UserPrincipalName "john.doe@company.com" -TargetFolder "Backups" -Path "C:\Data\database_backup.vhdx"
+  ```
+
+### [Manage-SharePoint-Site](SharePoint/Manage-SharePoint-Site/README.md)
+* **Script:** [`Manage-SharePoint-Site.ps1`](SharePoint/Manage-SharePoint-Site/Manage-SharePoint-Site.ps1)
+* **Author:** Roman Pindela (`roman.pindela@gmail.com`)
+* **Description:** SharePoint Online site administration tool for inventory listing, categorized permission auditing (Owners, Editors, Viewers), role modification, user onboarding, and safe access removal.
+* **Quick Example:**
+  ```powershell
+  .\SharePoint\Manage-SharePoint-Site\Manage-SharePoint-Site.ps1 -ListSites
+  ```
+
+### Security Audit Suite (`Audit-*`)
+* [Audit-EntraIDSecuritySummary](EntraID/Audit-EntraIDSecuritySummary/README.md) (`.\EntraID\Audit-EntraIDSecuritySummary\Audit-EntraIDSecuritySummary.ps1 -OpenReport`)
+* [Audit-ExchangeSecuritySummary](Exchange/Audit-ExchangeSecuritySummary/README.md) (`.\Exchange\Audit-ExchangeSecuritySummary\Audit-ExchangeSecuritySummary.ps1 -OpenReport`)
+* [Audit-SharePoint-Site](SharePoint/Audit-SharePoint-Site/README.md) (`.\SharePoint\Audit-SharePoint-Site\Audit-SharePoint-Site.ps1 -SiteUrl "https://contoso.sharepoint.com/sites/finance" -Interactive`)
+* [Audit-SharePointSecuritySummary](SharePoint/Audit-SharePointSecuritySummary/README.md) (`.\SharePoint\Audit-SharePointSecuritySummary\Audit-SharePointSecuritySummary.ps1 -AdminUrl "https://contoso-admin.sharepoint.com" -Interactive -GenerateHtmlReport`)
