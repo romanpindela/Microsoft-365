@@ -93,7 +93,20 @@ Unblock-File -Path .\Manage-MailboxUserAccess.ps1
 .\Manage-MailboxUserAccess.ps1 -MailboxIdentity "sales@domain.com" -UserIdentity "admin@domain.com" -RemoveAccess -SendAs -Force
 ```
 
-### 9. Display Built-In Help
+### 9. Disable AutoMapping on Multiple Mailboxes Silently (Keep FullAccess)
+
+```powershell
+# 1. Navigate to the script directory
+Set-Location "C:\Path\To\Manage-MailboxUserAccess"
+
+# 2. Disable AutoMapping for user1@domain.com (re-applies FullAccess with AutoMapping disabled)
+.\Manage-MailboxUserAccess.ps1 -MailboxIdentity "user1@domain.com" -UserIdentity "admin@domain.com" -DisableAutoMapping -Force
+
+# 3. Disable AutoMapping for user2@domain.com (re-applies FullAccess with AutoMapping disabled)
+.\Manage-MailboxUserAccess.ps1 -MailboxIdentity "user2@domain.com" -UserIdentity "admin@domain.com" -DisableAutoMapping -Force
+```
+
+### 10. Display Built-In Help
 
 ```powershell
 .\Manage-MailboxUserAccess.ps1 -h
