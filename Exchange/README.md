@@ -46,6 +46,7 @@ A centralized, enterprise-grade PowerShell automation repository engineered for 
 | [**Get-M365Users**](Get-M365Users/) | User Auditing & Licensing | Generates detailed reports of tenant users, assigned licenses, mailbox configurations, account statuses, and SKU breakdowns. |
 | [**Manage-M365UserAccount**](Manage-M365UserAccount/) | Identity & Account Lifecycle | End-to-end user management via Microsoft Graph: password resets, account locking/unlocking, MFA auditing, and Entra ID attributes. |
 | [**Manage-MailboxUserAccess**](Manage-MailboxUserAccess/) | Mailbox Security & Delegation | Audits, grants, and revokes FullAccess, SendAs, and SendOnBehalf delegation permissions across Exchange Online mailboxes. |
+| [**New-ExchangeSharedMailbox**](New-ExchangeSharedMailbox/) | Mailbox Provisioning & Delegation | Provisions license-free Exchange Online Shared Mailboxes (up to 50 GB) with replication polling and automated `FullAccess` (Outlook AutoMapping), `SendAs`, and `SendOnBehalf` delegation. |
 | [**Manage-MailflowRules**](Manage-MailflowRules/) | Transport Rules & Routing | Inspects, searches, creates, toggles, and exports Exchange Online transport/mailflow rules with safety prompts. |
 | [**Manage-M365Groups**](Manage-M365Groups/) | Collaboration & Distribution | Audits and manages Unified (M365) Groups, Distribution Lists, Mail-Enabled Security Groups, memberships, and owners. |
 | [**Manage-ExchangeDistributionLists**](Manage-ExchangeDistributionLists/) | Distribution & Group Management | Audits Distribution Lists, Mail-Enabled Security Groups, Teams/M365 Groups, and Dynamic Lists in tabular & detailed member views; manages Members and Outlook Owners (`ManagedBy`). |
@@ -80,6 +81,8 @@ A centralized, enterprise-grade PowerShell automation repository engineered for 
   Modern Microsoft Graph administration tool for user accounts. Safely executes password resets with temporary password generation, locks/unlocks compromised accounts, and audits sign-in logs.
 
 ### 3. Mailbox Access, Delegation & Availability
+- **[New-ExchangeSharedMailbox](New-ExchangeSharedMailbox/New-ExchangeSharedMailbox.ps1)**:
+  Provisions license-free Exchange Online Shared Mailboxes (up to 50 GB) with replication polling, pre-flight user validation, `FullAccess` (with Outlook AutoMapping enabled by default), `SendAs`, `SendOnBehalf`, Sent Items copy configuration, `-WhatIf` support, and `C:\Logs\` execution logging.
 - **[Manage-MailboxUserAccess](Manage-MailboxUserAccess/Manage-MailboxUserAccess.ps1)**:
   Streamlines mailbox permission auditing and assignment. Manages `FullAccess`, `SendAs`, and `SendOnBehalf` permissions on user and shared mailboxes with clear reporting of existing delegate access.
 - **[Manage-AutomaticRepliesMailbox](Manage-AutomaticRepliesMailbox/Manage-AutomaticRepliesMailbox.ps1)**:
