@@ -56,6 +56,7 @@ A centralized, enterprise-grade PowerShell automation repository engineered for 
 | [**Get-M365MessageTrace**](Get-M365MessageTrace/) | Diagnostics & Delivery Tracking | Queries historical message traces, tracks delivery status, inspects quarantine states, and troubleshoots spam verdicts. |
 | [**Manage-AutomaticRepliesMailbox**](Manage-AutomaticRepliesMailbox/) | Mailbox Availability | Audits, schedules, configures, and disables Out-Of-Office (OOF) automatic replies and internal/external message bodies. |
 | [**Send-M365Mail**](Send-M365Mail/) | Mail Dispatch & Automation | Automated Microsoft 365 email dispatcher via Microsoft Graph with certificate (App-Only) and interactive (MFA) authentication, attachments, and logging. |
+| [**Set-UserReportedMessageSettings**](Set-UserReportedMessageSettings/) | Security & Phishing Reporting | Audits and configures Microsoft Defender / Exchange Online User Reported Message settings (`MicrosoftOnly`, `MicrosoftAndCustomMailbox`, `CustomMailboxOnly`) across `ReportSubmissionPolicy` and `ReportSubmissionRule`. |
 | [Audit-ExchangeSecuritySummary](./Audit-ExchangeSecuritySummary/) | Non-intrusive Exchange Online security posture audit with plain-English risk rationales and standalone HTML reporting. | v1.0.0 |
 
 ---
@@ -73,6 +74,8 @@ A centralized, enterprise-grade PowerShell automation repository engineered for 
   Automates message delivery forensics. Tracks delivered, failed, quarantined, and filtered emails over specified time windows, eliminating manual queries in the Security & Compliance center.
 - **[Send-M365Mail](Send-M365Mail/Send-M365Mail.ps1)**:
   Modern email dispatcher via Microsoft Graph API. Supports automated X.509 certificate authentication (App-Only daemon) or interactive sign-in with MFA, client configuration deployment, Base64 MIME attachment encoding, rich HTML bodies, and mandatory execution logging to C:\Logs.
+- **[Set-UserReportedMessageSettings](Set-UserReportedMessageSettings/Set-UserReportedMessageSettings.ps1)**:
+  Audits and configures Microsoft Defender for Office 365 / Exchange Online User Reported Message destinations (`MicrosoftOnly`, `MicrosoftAndCustomMailbox`, `CustomMailboxOnly`), synchronizing `DefaultReportSubmissionPolicy` and `DefaultReportSubmissionRule` with custom mailbox validation, `-WhatIf`, and `C:\Logs\` logging.
 
 ### 2. User & Identity Administration
 - **[Get-M365Users](Get-M365Users/Get-M365Users.ps1)**:
