@@ -446,10 +446,15 @@ begin {
             [string]$Title
         )
 
-        $phishStr = if ($Snapshot.ReportPhishAddresses.Count -gt 0) { $Snapshot.ReportPhishAddresses -join ', ' } else { 'None' }
-        $junkStr = if ($Snapshot.ReportJunkAddresses.Count -gt 0) { $Snapshot.ReportJunkAddresses -join ', ' } else { 'None' }
-        $notJunkStr = if ($Snapshot.ReportNotJunkAddresses.Count -gt 0) { $Snapshot.ReportNotJunkAddresses -join ', ' } else { 'None' }
-        $ruleSentToStr = if ($Snapshot.RuleSentTo.Count -gt 0) { $Snapshot.RuleSentTo -join ', ' } else { 'None' }
+        $phishList = @($Snapshot.ReportPhishAddresses | Where-Object { $_ })
+        $junkList = @($Snapshot.ReportJunkAddresses | Where-Object { $_ })
+        $notJunkList = @($Snapshot.ReportNotJunkAddresses | Where-Object { $_ })
+        $ruleSentToList = @($Snapshot.RuleSentTo | Where-Object { $_ })
+
+        $phishStr = if ($phishList.Count -gt 0) { $phishList -join ', ' } else { 'None' }
+        $junkStr = if ($junkList.Count -gt 0) { $junkList -join ', ' } else { 'None' }
+        $notJunkStr = if ($notJunkList.Count -gt 0) { $notJunkList -join ', ' } else { 'None' }
+        $ruleSentToStr = if ($ruleSentToList.Count -gt 0) { $ruleSentToList -join ', ' } else { 'None' }
 
         Write-Host ''
         Write-Host '===============================================================================' -ForegroundColor Green
