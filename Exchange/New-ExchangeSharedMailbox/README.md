@@ -164,7 +164,11 @@ $result | Format-List
 
 ## Assets
 
-Place console execution screenshots and visual verification artifacts in the [`assets/`](assets/) directory.
+### Built-in Console Help (Standard Run / `-Help`)
+![Standard run help output](assets/Standard_run.jpg)
+
+### Provisioning `security@elektrimont.pl` Shared Mailbox
+![Creating security@elektrimont.pl shared mailbox](assets/Creating_sucurity_sharedInbox.jpg)
 
 ---
 
