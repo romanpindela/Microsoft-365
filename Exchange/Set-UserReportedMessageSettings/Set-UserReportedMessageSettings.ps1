@@ -523,7 +523,7 @@ process {
             'CustomMailboxOnly'         { "Route user-reported messages EXCLUSIVELY to '$resolvedCustomMailbox' (disable Microsoft direct reporting)" }
         }
 
-        if (-not (Confirm-UserAction -PromptMessage "Apply change: $actionSummary?")) {
+        if (-not (Confirm-UserAction -PromptMessage "Apply change: ${actionSummary}?")) {
             Write-Log -Message 'Operation cancelled by administrator.' -Level 'WARN'
             return
         }
